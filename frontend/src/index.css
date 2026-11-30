@@ -1,0 +1,199 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-coal text-ivory font-sans antialiased;
+}
+
+::selection {
+  background: #c6a76a;
+  color: #080808;
+}
+
+/* Visible, consistent focus for keyboard users. */
+:focus-visible {
+  outline: 1px solid #c6a76a;
+  outline-offset: 3px;
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+  }
+  .eyebrow {
+    @apply text-[11px] font-medium uppercase tracking-widest2 text-gold;
+  }
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 bg-gold px-8 py-3.5 text-[12px] font-semibold uppercase tracking-[0.25em] text-coal transition hover:bg-golddark disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 border border-ivory/30 px-8 py-3.5 text-[12px] font-semibold uppercase tracking-[0.25em] text-ivory transition hover:border-gold hover:text-gold disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .field {
+    @apply w-full border border-line bg-ink px-4 py-3 text-[15px] text-ivory placeholder:text-warmgray/60 focus:border-gold focus:outline-none;
+  }
+  .field-label {
+    @apply mb-2 block text-[11px] font-medium uppercase tracking-[0.25em] text-warmgray;
+  }
+}
+
+/* Print: the menu page becomes a clean paper menu. */
+@media print {
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+  header, footer, .no-print {
+    display: none !important;
+  }
+  .print-area, .print-area * {
+    color: #111 !important;
+    background: transparent !important;
+    border-color: #ccc !important;
+  }
+  .print-area img {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---- Luxury motion layer ------------------------------------------- */
+
+/* Nav links: a gold rule sweeps in from the left on hover. */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  height: 1px;
+  width: 100%;
+  background: #c6a76a;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-link:hover::after,
+.nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* Gold buttons: a soft sheen passes across on hover, with a
+   barely-there lift. Transform/opacity only. */
+.btn-gold {
+  position: relative;
+  overflow: hidden;
+}
+.btn-gold::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 60%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.7s ease;
+  pointer-events: none;
+}
+.btn-gold:hover::before {
+  transform: translateX(120%);
+}
+.btn-gold:hover {
+  transform: translateY(-1px);
+}
+.btn-ghost:hover {
+  transform: translateY(-1px);
+}
+
+/* The marquee band: outlined serif, drifting very slowly. */
+.marquee-track {
+  animation: marquee-drift 70s linear infinite;
+}
+.marquee-word {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(28px, 4vw, 44px);
+  font-style: italic;
+  letter-spacing: 0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(245, 240, 232, 0.4);
+}
+@keyframes marquee-drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Film grain for the hero: an SVG-noise wash at whisper opacity. */
+.film-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* Custom cursor active (desktop, pointer: fine): the native
+   pointer steps aside for the gold dot and ring. */
+.has-custom-cursor,
+.has-custom-cursor a,
+.has-custom-cursor button,
+.has-custom-cursor input,
+.has-custom-cursor select,
+.has-custom-cursor textarea,
+.has-custom-cursor label {
+  cursor: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+  .btn-gold::before {
+    display: none;
+  }
+}
+
+/* Print: the reservation confirmation becomes a paper card.
+   Everything else on the page steps off the sheet. */
+@media print {
+  body:has(#confirmation-card) * {
+    visibility: hidden;
+  }
+  body:has(#confirmation-card) #confirmation-card,
+  body:has(#confirmation-card) #confirmation-card * {
+    visibility: visible;
+  }
+  #confirmation-card {
+    position: absolute !important;
+    inset: 24px auto auto 50% !important;
+    transform: translateX(-50%);
+    width: 560px;
+    max-width: 92vw;
+    background: #fff !important;
+    border: 2px solid #c6a76a !important;
+    color: #111 !important;
+  }
+  #confirmation-card * {
+    color: #111 !important;
+    border-color: #c6a76a !important;
+    background: transparent !important;
+  }
+  #confirmation-card .no-print {
+    display: none !important;
+  }
+}
